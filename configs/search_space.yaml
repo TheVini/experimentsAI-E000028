@@ -1,0 +1,18 @@
+# Equal tuning budget: 12 random-search trials per arm; trial i has the same quantile draws in every arm (same optimizer family ranges).
+sampler_seed: 20261222
+n_trials: 12
+steps_tune: 750
+steps_final: 1500
+tune_seed: 1000
+batch_size: 64
+context: 128
+warmup_frac: 0.05
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+space:
+  adamw: {lr: [1.0e-4, 1.0e-2], wd: [1.0e-3, 3.0e-1], beta2: [0.9, 0.999]}
+  muon:  {lr: [2.0e-3, 2.0e-1], wd: [1.0e-3, 3.0e-1], aux_lr: [1.0e-3, 1.0e-2]}
+arms:
+  fp_adamw:   "full-precision GPT (0.84M parameters), AdamW"
+  fp_muon:    "full-precision GPT, Muon on the 16 hidden weight matrices, AdamW (aux_lr) on embeddings, LayerNorm and lm_head"
+  tern_adamw: "same GPT with the 16 hidden weight matrices absmean-ternary (STE on latent fp32 weights), AdamW"
+  tern_muon:  "ternary GPT, Muon on the latent weights of the 16 matrices, AdamW (aux_lr) on the rest"

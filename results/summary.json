@@ -1,0 +1,136 @@
+{
+ "arms": {
+  "fp_adamw": {
+   "n": 10,
+   "mean": 1.6312175285953212,
+   "std": 0.009896221682673125,
+   "min": 1.6151299487585309,
+   "max": 1.6516837635259518,
+   "sec": 16.405934640400005,
+   "diverged": 0
+  },
+  "fp_muon": {
+   "n": 10,
+   "mean": 1.5812196104553924,
+   "std": 0.01419949637439982,
+   "min": 1.5587842568583872,
+   "max": 1.6080654801993535,
+   "sec": 41.54249204050002,
+   "diverged": 0
+  },
+  "tern_adamw": {
+   "n": 10,
+   "mean": 1.7132151285807293,
+   "std": 0.009841860941712407,
+   "min": 1.6956393187073455,
+   "max": 1.7298482960668105,
+   "sec": 21.786460221499986,
+   "diverged": 0
+  },
+  "tern_muon": {
+   "n": 10,
+   "mean": 1.6973677729464125,
+   "std": 0.008394976920394256,
+   "min": 1.6832380974429777,
+   "max": 1.7065154327743355,
+   "sec": 47.33576132450012,
+   "diverged": 0
+  }
+ },
+ "margin": 0.02,
+ "primary": {
+  "D": 0.03415056250561199,
+  "ci95": [
+   0.020202916222835307,
+   0.04809820878838868
+  ],
+  "p": 2.2725397059816216e-05,
+  "df": 30.373879784335394,
+  "h1_supported": false,
+  "meaningful": false
+ },
+ "secondary": {
+  "ternary penalty under AdamW (tern_adamw \u2212 fp_adamw)": {
+   "diff": 0.08199759998540812,
+   "ci95": [
+    0.07272497932092524,
+    0.091270220649891
+   ],
+   "cohens_d": 8.308536403250615,
+   "p_raw": 3.427836193776403e-13,
+   "p_tost": 0.9999999999807618,
+   "equivalent": false,
+   "beyond_margin": true,
+   "p_holm": 1.3711344775105612e-12,
+   "verdict": "higher loss"
+  },
+  "ternary penalty under Muon (tern_muon \u2212 fp_muon)": {
+   "diff": 0.11614816249102011,
+   "ci95": [
+    0.10500367743980937,
+    0.12729264754223085
+   ],
+   "cohens_d": 9.957768034936851,
+   "p_raw": 1.1121250663646773e-12,
+   "p_tost": 0.9999999999919651,
+   "equivalent": false,
+   "beyond_margin": true,
+   "p_holm": 3.3363751990940317e-12,
+   "verdict": "higher loss"
+  },
+  "Muon vs AdamW, ternary (tern_muon \u2212 tern_adamw)": {
+   "diff": -0.01584735563431683,
+   "ci95": [
+    -0.024456929989202084,
+    -0.007237781279431574
+   ],
+   "cohens_d": -1.7325057754843838,
+   "p_raw": 0.0011563144588361495,
+   "p_tost": 0.1619092793382516,
+   "equivalent": false,
+   "beyond_margin": false,
+   "p_holm": 0.0011563144588361495,
+   "verdict": "inconclusive"
+  },
+  "Muon vs AdamW, full precision (fp_muon \u2212 fp_adamw)": {
+   "diff": -0.04999791813992882,
+   "ci95": [
+    -0.06159627169526703,
+    -0.03839956458459061
+   ],
+   "cohens_d": -4.0853037717667675,
+   "p_raw": 9.165512833178202e-08,
+   "p_tost": 0.9999752565862886,
+   "equivalent": false,
+   "beyond_margin": true,
+   "p_holm": 1.8331025666356404e-07,
+   "verdict": "lower loss"
+  }
+ },
+ "tuning": {
+  "fp_adamw": {
+   "trials": 12,
+   "best_val": 1.630382704460758,
+   "median_val": 1.9820573302521103,
+   "diverged": 0
+  },
+  "fp_muon": {
+   "trials": 12,
+   "best_val": 1.5077798953001527,
+   "median_val": 1.5315555791745241,
+   "diverged": 0
+  },
+  "tern_adamw": {
+   "trials": 12,
+   "best_val": 1.7841409617456896,
+   "median_val": 2.178765527133284,
+   "diverged": 0
+  },
+  "tern_muon": {
+   "trials": 12,
+   "best_val": 1.6828086589944773,
+   "median_val": 1.7188119997923401,
+   "diverged": 0
+  }
+ }
+}

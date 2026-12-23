@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000028: Muon vs AdamW with ternary weights in a small transformer (Tiny Shakespeare)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+abstract: "Muon improves small transformers in full precision, and ternary weights are trained through latent full-precision weights. We test whether Muon tolerates ternary weights better than AdamW in a 0.84 M-parameter character-level GPT, with four arms, 12 tuning trials per arm and 10 seeds. Contrary to our hypothesis, the ternary penalty was larger with Muon (+0.116 nats/char) than with AdamW (+0.082); the interaction was +0.034 (95% CI +0.020 to +0.048). Muon still beat AdamW with ternary weights by 0.016 nats/char and was much less sensitive to hyperparameters."
+keywords:
+  - "Muon optimizer"
+  - "ternary weights"
+  - "BitNet"
+  - "small transformer"
+  - "negative results"
+  - "reproducibility"

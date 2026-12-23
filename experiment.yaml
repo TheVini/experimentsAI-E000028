@@ -1,0 +1,140 @@
+id: E000028
+title: Muon vs AdamW with ternary weights in a small transformer (Tiny Shakespeare)
+slug: muon-ternary-transformer
+status: concluded
+derived_from: E000005
+techniques:
+- Muon optimizer
+- ternary weights
+- BitNet b1.58 absmean quantization
+- small transformer
+references:
+- title: Effective Quantization of Muon Optimizer States (arXiv:2509.23106)
+  url: https://arxiv.org/abs/2509.23106
+  reason: Muon with quantized optimizer state, not weights
+- title: When are 1.58 bits enough? A Bottom-up Exploration of BitNet Quantization (arXiv:2411.05882)
+  url: https://arxiv.org/html/2411.05882v1
+  reason: small BitNet studies
+- title: Continual Quantization-Aware Pre-Training for BitNet language models (arXiv:2502.11895)
+  url: https://arxiv.org/pdf/2502.11895
+  reason: ternary QAT
+pros:
+- Muon still beats AdamW with ternary weights (-0.016 nats/char) and is far less sensitive to tuning
+cons:
+- Ternary penalty is larger with Muon (+0.116) than with AdamW (+0.082)
+- Muon's gain with ternary weights is a third of its full-precision gain
+- One small model, short training
+potential_benefits: 'Guidance for low-bit training: expect Muon to help a ternary transformer less than a full-precision one'
+fields:
+- efficient language models
+- low-precision training
+conclusion: 'In a 0.84M-parameter character-level transformer trained for 1 500 steps, Muon does not shrink the ternary penalty:
+  the loss added by ternary weights was larger with Muon (+0.116 nats/char) than with AdamW (+0.082), interaction +0.034 (95%
+  CI +0.020 to +0.048), although Muon still beat AdamW with ternary weights by 0.016'
+concluded_on: '2026-12-22'
+hypothesis:
+  h1: The ternary penalty in test loss (ternary minus full precision) is smaller with Muon than with AdamW (interaction D
+    < 0 with the 95% CI below 0; meaningful if D <= -0.02 nats/char).
+  h0: D >= 0 or the CI includes 0.
+  preregistered_on: '2026-12-22'
+findings:
+- id: F-071
+  kind: negative
+  statement: With ternary hidden weights in a 0.84 M-parameter character GPT, the loss increase over full precision was larger
+    with Muon (+0.116 nats/char) than with AdamW (+0.082); interaction D = +0.034 (95% CI +0.020 to +0.048), 10 seeds, 12
+    tuning trials per arm.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-072
+  kind: positive
+  statement: Muon still lowered the loss of the ternary network (-0.016 nats/char, 95% CI -0.025 to -0.007, below the 0.02
+    margin) but by about a third of its full-precision gain (-0.050), and was far less sensitive to the tuning draw (median
+    validation loss 1.72 against 2.18).
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-22'
+    N: 2.5
+    E: 3.5
+    R: 2.5
+    trl: 3
+    A: 1.5
+    C: 4.0
+    justification:
+      N: Muon with quantized optimizer state and BitNet-style ternary training exist; Muon training of ternary weights was
+        not found in snippet-level searches.
+      E: '10 seeds, 2x2 design (optimizer x precision), equal tuning budget per arm. The loss added by ternary weights is
+        larger with Muon (+0.116 nats/char) than with AdamW (+0.082): interaction +0.034 (95% CI +0.020 to +0.048), so the
+        hypothesis that Muon tolerates ternary weights better is not confirmed; Muon still lowered the ternary loss by 0.016
+        (CI -0.025 to -0.007), below the 0.02 margin. One model size (0.84M parameters), one text and 1 500 steps, tuned at
+        750 steps, keep it at 3.5.'
+      R: Pinned `uv.lock`, committed code and configs, one reproduce command; not run from a clean clone at the time of conclusion,
+        not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on a small model.'
+      A: 'Negative at toy scale: Muon does not make ternary training easier here, so there is no practical gain to apply;
+        relevant to low-bit training choices only as a caution.'
+      C: Muon and ternary models are both current topics; scored 4.0 consistently with the other Muon experiments.
+    search_queries:
+    - Muon optimizer quantization-aware training ternary weights BitNet transformer
+    corrected_on: '2026-12-22'
+  last_commit:
+    date: '2026-12-22'
+    N: 2.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 4.0
+    justification:
+      N: Muon with quantized optimizer state and BitNet-style ternary training exist; Muon training of ternary weights was
+        not found in snippet-level searches.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 3 (4 arms, equal tuning budget, 10 seeds, a pre-registered interaction
+        with a CI; limited to one small model, one text and a short budget.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 3.5 (Pinned uv.lock, committed code and
+        configs, about one hour on one consumer GPU; not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept on a small model.'
+      A: 'Rescored 2026-12-22: A re-applied from the rubric (1 = gain only in a toy setting; 3 = >= 10% gain on a standard
+        benchmark). Value at conclusion was 3 (Directly relevant to low-bit training choices, but at toy scale.)'
+      C: 'Rescored 2026-12-22: C made consistent across Muon experiments (4.0). Value at conclusion was 3.5 (Muon and ternary
+        models are both current topics.)'
+    search_queries:
+    - Muon optimizer quantization-aware training ternary weights BitNet transformer
+ers_original_published:
+  value: 2.83
+  published_on: '2026-12-22'
+  corrected_on: '2026-12-22'
+  N: 2.5
+  E: 3.0
+  R: 3.5
+  trl: 3
+  A: 3.0
+  C: 3.5
+  note: 'The value published at conclusion was anchored: the six sub-scores were identical in E000023 and E000026-E000029 (N 2.5, E
+    3.0, R 3.5, TRL 3, A 3.0, C 3.5) although the results differ, so it was not a score of this experiment''s own evidence.
+    It was replaced on 2026-12-22 by the rubric-based score of the same evidence (N, E, A, C as re-scored at the last commit;
+    R 2.5 as in E000001-E000020 because no clean-clone run existed at conclusion). The git history keeps the original.'
+keywords:
+- Muon optimizer
+- ternary weights
+- BitNet
+- small transformer
+- negative results
+- reproducibility
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+abstract: Muon improves small transformers in full precision, and ternary weights are trained through latent full-precision
+  weights. We test whether Muon tolerates ternary weights better than AdamW in a 0.84 M-parameter character-level GPT, with
+  four arms, 12 tuning trials per arm and 10 seeds. Contrary to our hypothesis, the ternary penalty was larger with Muon (+0.116
+  nats/char) than with AdamW (+0.082); the interaction was +0.034 (95% CI +0.020 to +0.048). Muon still beat AdamW with ternary
+  weights by 0.016 nats/char and was much less sensitive to hyperparameters.
